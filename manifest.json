@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Music Compass",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Conecta una sesión de YouTube Music con una conversación de ChatGPT.",
   "permissions": ["storage", "clipboardWrite"],
   "host_permissions": ["https://api.github.com/*"],

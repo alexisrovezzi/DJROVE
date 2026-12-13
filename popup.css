@@ -21,7 +21,20 @@ body { width: 400px; max-width: 100%; margin: 0; padding: 0; }
 .compass-ui .muted, .compass-ui .hint { color: var(--muted); font-size: 12px; }
 .panel-header, .now-playing, .compass-ui summary, .search-row { display: flex; align-items: center; gap: 10px; }
 .panel-header > .icon { width: 24px; height: 24px; color: var(--lime); }
-.compass-ui h1 { flex: 1; font-size: 21px; margin: 0; letter-spacing: -.035em; }
+.compass-ui h1 { font-size: 21px; margin: 0; letter-spacing: -.035em; }
+.panel-header #close-panel { margin-inline-start: auto; }
+.compass-ui #toggle-updates { position: relative; color: var(--lime); }
+.compass-ui #toggle-updates[aria-expanded="true"] { background: #293528; }
+#toggle-updates[data-available]::after {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  content: "";
+}
 .now-playing { padding: 16px 0; gap: 12px; }
 .cover {
   display: grid;
@@ -133,12 +146,12 @@ body { width: 400px; max-width: 100%; margin: 0; padding: 0; }
 #status { margin: 9px 0 0; font-size: 12px; color: var(--muted); }
 #status:empty { display: none; }
 #status[data-error] { color: #ffc7a7; }
-.update-info { border-top: 1px solid var(--line); margin-top: 10px; }
-.compass-ui .update-info summary { min-height: 32px; color: var(--muted); font-size: 12px; }
+.update-info { border-block: 1px solid var(--line); margin: 10px 0; padding: 10px 0; }
+.update-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.update-heading h2 { margin: 0; font-size: 14px; }
 .compass-ui .update-info button { min-height: 26px; padding: 4px 0; }
 .update-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; }
 .update-actions a { color: var(--lime); }
-.update-info[data-available] summary { color: var(--lime); }
 .compass-ui .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -147,6 +160,7 @@ body { width: 400px; max-width: 100%; margin: 0; padding: 0; }
   .consult-tool-label { transition: grid-template-columns 180ms ease, margin-left 180ms ease, opacity 140ms ease; }
   .history summary .icon:last-child { transition: transform 180ms ease; }
   .history[open] .history-content,
+  .update-info:not([hidden]),
   .consult-editor:not([hidden]) { animation: compass-reveal 180ms ease-out both; }
   @keyframes compass-reveal {
     from { opacity: 0; transform: translateY(-4px); }

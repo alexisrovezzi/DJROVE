@@ -2,6 +2,8 @@
 
 Music Compass es una extensión para **Microsoft Edge y Google Chrome** que conecta una sesión de YouTube Music con una conversación de ChatGPT. Te ayuda a pasar de la canción que está sonando al estilo, artista o tema que querés escuchar después. Vos elegís qué consultar, qué recomendación buscar y qué agregar a la cola.
 
+Creado por **Alexis Rovezzi**, con OpenAI Codex.
+
 [Descargar la extensión desde GitHub Releases](https://github.com/alexisrovezzi/DJROVE/releases)
 
 ## Cómo funciona
@@ -41,7 +43,7 @@ Abrí **Historial de la sesión** para ver los temas registrados. Music Compass 
 
 ## Actualizar Music Compass
 
-1. Desplegá **Actualizaciones** para ver la versión y, si está disponible, el commit instalado. **Buscar novedades** consulta GitHub en el momento. La consulta automática al abrir el panel reutiliza el resultado durante una hora.
+1. Pulsá el ícono de información junto a **Music Compass** para ver los créditos, la versión y el commit instalado, si está disponible. **Buscar novedades** consulta GitHub en el momento. Un punto verde en el ícono indica que hay un paquete más reciente.
 2. Si hay un paquete más reciente, descargá el ZIP y extraé los archivos en la misma carpeta que ya está cargada en el navegador. Mantener esa instalación y su ruta permite conservar el historial y el chat vinculado.
 3. Guardá los borradores que estés editando. En `edge://extensions` o `chrome://extensions`, pulsá **Volver a cargar** en Music Compass y recargá las pestañas de YouTube Music y ChatGPT.
 
@@ -63,7 +65,7 @@ Las publicaciones de desarrollo pueden compartir versión. El commit identifica 
 | El micrófono no transcribe | Verificá el permiso de micrófono de la pestaña. En Windows, también podés poner el cursor en el campo de intención y usar `Windows + H`. |
 | **Pegar último prompt** está deshabilitado | Primero generá uno en YouTube Music con **Copiar prompt y abrir chat**. Si ChatGPT cambia su editor y el pegado directo falla, usá el ícono de copiar y pegalo en el cuadro del mensaje. |
 | Un botón de cola no encuentra su acción | Cerrá cualquier menú de YouTube Music abierto. Las mismas opciones siguen disponibles en los tres puntos del resultado, cuando ese resultado las admite. |
-| **Actualizaciones** no puede identificar el commit instalado | Instalá un ZIP adjunto a una publicación o generá los metadatos desde un checkout limpio. Si falla la consulta, podés abrir **Versiones publicadas** y revisar los ZIP disponibles. |
+| **Acerca de Music Compass** no puede identificar el commit instalado | Instalá un ZIP adjunto a una publicación o generá los metadatos desde un checkout limpio. Si falla la consulta, podés abrir **Versiones publicadas** y revisar los ZIP disponibles. |
 
 ## Desarrollo y publicación
 
@@ -82,4 +84,4 @@ node scripts/package.mjs
 - `node scripts/package.mjs` crea en `dist/` el ZIP correspondiente al commit `HEAD`, con los archivos necesarios para instalarlo.
 - [El flujo de GitHub Actions](.github/workflows/development-release.yml) ejecuta las pruebas y publica la prerelease `dev-<commit>` con su ZIP tras cada push a `main` que pasa las pruebas.
 
-Para reportar un problema, incluí el navegador, la versión y el commit que muestra **Actualizaciones**, los pasos para reproducirlo y lo que esperabas que ocurriera. [Abrir un issue](https://github.com/alexisrovezzi/DJROVE/issues/new)
+Para reportar un problema, incluí el navegador, la versión y el commit que muestra **Acerca de Music Compass**, los pasos para reproducirlo y lo que esperabas que ocurriera. [Abrir un issue](https://github.com/alexisrovezzi/DJROVE/issues/new)

@@ -106,13 +106,17 @@ export function mountPanel(root, { readCurrent, readCover, openTab, copyText, pa
   let editedPrompt = false;
 
   const updates = root.querySelector("#updates");
-  const updateLabel = root.querySelector("#update-label");
+  const updateToggle = root.querySelector("#toggle-updates");
   const installed = root.querySelector("#installed-version");
   const updateStatus = root.querySelector("#update-status");
   const updateButton = root.querySelector("#check-updates");
   const download = root.querySelector("#download-update");
   const version = chrome.runtime.getManifest().version;
   installed.textContent = "v" + version;
+  updateToggle.addEventListener("click", () => {
+    updates.hidden = !updates.hidden;
+    updateToggle.setAttribute("aria-expanded", String(!updates.hidden));
+  });
 
   async function showUpdates(force = false) {
     updateButton.disabled = true;
@@ -129,8 +133,13 @@ export function mountPanel(root, { readCurrent, readCover, openTab, copyText, pa
         unknown: "Esta copia no tiene un commit comparable con la publicación.",
         unavailable: "Todavía no hay un ZIP de desarrollo publicado."
       };
-      updates.toggleAttribute("data-available", result.status === "available");
-      updateLabel.textContent = result.status === "available" ? "Actualización disponible" : "Actualizaciones";
+      const available = result.status === "available";
+      updateToggle.toggleAttribute("data-available", available);
+      const label = available
+        ? "Acerca de Music Compass. Actualización disponible"
+        : "Acerca de Music Compass y actualizaciones";
+      updateToggle.setAttribute("aria-label", label);
+      updateToggle.title = label;
       download.hidden = !result.publication;
       if (result.publication) download.href = result.publication.download;
       updateStatus.textContent = result.error
