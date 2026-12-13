@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Music Compass",
+  "version": "0.9.0",
+  "description": "Conecta una sesión de YouTube Music con una conversación de ChatGPT.",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": ["https://api.github.com/*"],
+  "action": {
+    "default_title": "Music Compass",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*", "https://chatgpt.com/*"],
+      "js": ["panel-keyboard.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["player.js", "floating.js", "queue-actions.js"],
+      "css": ["queue-actions.css"]
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["floating.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "popup.css", "panel.mjs", "session.mjs"],
+      "matches": ["https://music.youtube.com/*", "https://chatgpt.com/*"]
+    }
+  ]
+}

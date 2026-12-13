@@ -1,0 +1,55 @@
+.music-compass-queue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.music-compass-queue-compact {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0 4px;
+}
+
+.music-compass-queue-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid #668253;
+  border-radius: 8px;
+  color: #c6ea98;
+  background: #171a18;
+  cursor: pointer;
+  font: 600 12px system-ui, sans-serif;
+}
+
+.music-compass-queue-compact button { width: 32px; padding: 0; }
+.music-compass-queue-actions button:hover { background: #283526; }
+.music-compass-queue-actions button:focus-visible { outline: 2px solid #c6ea98; outline-offset: 2px; }
+.music-compass-queue-actions svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#music-compass-queue-status {
+  position: fixed;
+  bottom: 90px;
+  left: 16px;
+  z-index: 2147483647;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border: 1px solid #668253;
+  border-radius: 8px;
+  background: #171a18;
+  color: #f5f1e8;
+  font: 14px system-ui, sans-serif;
+}

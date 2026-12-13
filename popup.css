@@ -1,0 +1,155 @@
+:root {
+  color-scheme: dark;
+  font: 14px system-ui, sans-serif;
+  color: #f5f1e8;
+  background: #171a18;
+}
+
+body { width: 400px; max-width: 100%; margin: 0; padding: 0; }
+.compass-ui {
+  --ink: #f5f1e8;
+  --lime: #c6ea98;
+  --muted: #bec6b8;
+  --line: #444b43;
+  color: var(--ink);
+  padding: 18px;
+  line-height: 1.45;
+}
+.compass-ui *, .compass-ui { box-sizing: border-box; }
+.compass-ui [hidden] { display: none !important; }
+.compass-ui .icon { width: 18px; height: 18px; flex: none; }
+.compass-ui .muted, .compass-ui .hint { color: var(--muted); font-size: 12px; }
+.panel-header, .now-playing, .compass-ui summary, .search-row { display: flex; align-items: center; gap: 10px; }
+.panel-header > .icon { width: 24px; height: 24px; color: var(--lime); }
+.compass-ui h1 { flex: 1; font-size: 21px; margin: 0; letter-spacing: -.035em; }
+.now-playing { padding: 16px 0; gap: 12px; }
+.cover {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #272e26;
+  color: var(--lime);
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.track-info { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+#current { font-size: 15px; }
+#artist, .count { color: var(--lime); font-size: 12px; }
+.history { border-block: 1px solid var(--line); }
+.compass-ui summary { list-style: none; cursor: pointer; min-height: 40px; }
+.compass-ui summary::-webkit-details-marker { display: none; }
+.compass-ui summary span:first-of-type { flex: 1; }
+.compass-ui summary .icon:last-child { width: 15px; height: 15px; }
+.compass-ui details[open] > summary .icon:last-child { transform: rotate(180deg); }
+#history { max-height: 128px; overflow: auto; margin: 0; padding-left: 24px; }
+#history li { padding: 3px 0; }
+#history-empty { margin: 0 0 8px; }
+#reset { margin: 4px 0 8px; }
+.consult { padding: 15px 0; }
+.compass-ui .section-label { display: block; margin-bottom: 7px; font-weight: 650; }
+.compass-ui input, .compass-ui textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  color: inherit;
+  background: #1c211d;
+  border: 1px solid #626b60;
+  border-radius: 7px;
+  font: inherit;
+}
+.compass-ui textarea { resize: vertical; }
+.intention-row { display: flex; gap: 8px; align-items: start; }
+.compass-ui #dictate { width: 40px; height: 40px; border-color: #626b60; color: var(--lime); }
+.compass-ui #dictate[aria-pressed="true"] { color: #172017; background: var(--lime); border-color: var(--lime); }
+.consult-tools { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.compass-ui .consult-tools .icon-button {
+  position: relative;
+  width: auto;
+  min-width: 34px;
+  gap: 0;
+  padding-inline: 7px;
+  color: var(--lime);
+}
+.compass-ui .consult-tools button[aria-expanded="true"] { background: #293528; border-color: #677b60; }
+.consult-tool-label { display: grid; grid-template-columns: 0fr; opacity: 0; }
+.consult-tool-label > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+.consult-tools [aria-expanded="true"] .consult-tool-label {
+  grid-template-columns: 1fr;
+  margin-left: 7px;
+  opacity: 1;
+}
+.consult-tools [data-linked]::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 23px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.consult-editor { margin-top: 6px; }
+.compass-ui .hint { margin: 6px 0; }
+.compass-ui button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 9px;
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.compass-ui button:hover, .compass-ui summary:hover { background: #242b24; }
+.compass-ui button:disabled { opacity: .5; cursor: default; }
+.compass-ui .text-button { color: var(--lime); }
+.compass-ui .primary {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  background: var(--lime);
+  color: #172017;
+}
+.compass-ui .primary:hover { background: #d9f6b7; }
+.compass-ui .primary:disabled { background: var(--lime); }
+#chat-actions { padding-bottom: 13px; }
+.chat-prompt-row { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; margin-top: 8px; }
+.chat-prompt-row .primary { margin-top: 0; }
+.compass-ui .chat-prompt-row .icon-button { width: 42px; border-color: #626b60; color: var(--lime); }
+.compass-ui .icon-button { flex: none; width: 34px; padding: 0; }
+.compass-ui .search-button { border-color: var(--lime); color: var(--lime); width: 38px; height: 38px; }
+#search { border-top: 1px solid var(--line); padding-top: 13px; }
+.compass-ui :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+#status { margin: 9px 0 0; font-size: 12px; color: var(--muted); }
+#status:empty { display: none; }
+#status[data-error] { color: #ffc7a7; }
+.update-info { border-top: 1px solid var(--line); margin-top: 10px; }
+.compass-ui .update-info summary { min-height: 32px; color: var(--muted); font-size: 12px; }
+.compass-ui .update-info button { min-height: 26px; padding: 4px 0; }
+.update-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; }
+.update-actions a { color: var(--lime); }
+.update-info[data-available] summary { color: var(--lime); }
+.compass-ui .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .compass-ui button { transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease; }
+  .compass-ui button:active:not(:disabled) { transform: scale(.97); }
+  .consult-tool-label { transition: grid-template-columns 180ms ease, margin-left 180ms ease, opacity 140ms ease; }
+  .history summary .icon:last-child { transition: transform 180ms ease; }
+  .history[open] .history-content,
+  .consult-editor:not([hidden]) { animation: compass-reveal 180ms ease-out both; }
+  @keyframes compass-reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
